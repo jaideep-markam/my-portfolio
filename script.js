@@ -18,7 +18,7 @@ const PROJECTS = [
     description: 'High-impact dialogue edit featuring hook-first pacing, dynamic animated captions, punch-in framing, and DaVinci Studio color grading.', 
     tools: 'DaVinci Resolve Studio', 
     videoUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/v1792056551/1._Ryan_Herric_B_A_m0iv9b.mov', 
-    thumbUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/w_600,h_1066,c_fill,so_2,q_auto/v1792056551/1._Ryan_Herric_B_A_m0iv9b.jpg', 
+    thumbUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/w_600,h_1066,c_fill,so_60p,q_auto/v1792056551/1._Ryan_Herric_B_A_m0iv9b.jpg', 
     duration: 'Short Form' 
   },
   { 
@@ -29,29 +29,29 @@ const PROJECTS = [
     description: 'Engaging podcast cutdown with atmospheric audio ducking, tight conversational cadence, kinetic subtitle emphasis, and rich filmic contrast.', 
     tools: 'DaVinci Resolve Studio', 
     videoUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/v1792056607/2._Scar_B_A_idxrkn.mov', 
-    thumbUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/w_600,h_1066,c_fill,so_2,q_auto/v1792056607/2._Scar_B_A_idxrkn.jpg', 
-    duration: 'Short Form' 
-  },
-  { 
-    id: 'p3', 
-    title: 'Talking Head 01', 
-    category: 'Talking Head', 
-    client: 'Finance & Growth Creator', 
-    description: 'Hook-first pacing, dynamic animated typography, color grading, and retention-focused zoom cuts engineered to maximize 30-second completion rates.', 
-    tools: 'DaVinci Resolve Studio', 
-    videoUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/v1781975459/Talking_head_01_zjyryy.mp4', 
-    thumbUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/w_600,h_1066,c_fill,so_2,q_auto/v1781975459/Talking_head_01_zjyryy.jpg', 
+    thumbUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/w_600,h_1066,c_fill,so_60p,q_auto/v1792056607/2._Scar_B_A_idxrkn.jpg', 
     duration: 'Short Form' 
   },
   { 
     id: 'p4', 
-    title: 'Real Estate Luxury Showcase', 
+    title: 'Real Estate Luxury Showcase',  
     category: 'Real Estate', 
     client: 'Luxury Architectural Group', 
     description: 'High-end architectural property walkthrough showcasing seamless whip transitions, dynamic speed ramping, and warm golden-hour color correction.', 
     tools: 'DaVinci Resolve Studio', 
     videoUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/v1781975409/Real_estate_01_ynt3up.mp4', 
     thumbUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/w_600,h_1066,c_fill,so_2,q_auto/v1781975409/Real_estate_01_ynt3up.jpg', 
+    duration: 'Short Form' 
+  },
+  { 
+    id: 'p10', 
+    title: 'London Buyers — Property Reel', 
+    category: 'Real Estate', 
+    client: 'London Prime Real Estate', 
+    description: 'High-retention real estate edit tailored for London property buyers, combining sharp hook pacing, kinetic motion callouts, and DaVinci Studio color grading.', 
+    tools: 'DaVinci Resolve Studio', 
+    videoUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/v1795751610/London_buyers_zd2qky.mp4', 
+    thumbUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/w_600,h_1066,c_fill,so_2,q_auto/v1795751610/London_buyers_zd2qky.jpg', 
     duration: 'Short Form' 
   },
   { 
@@ -62,7 +62,7 @@ const PROJECTS = [
     description: 'High-end commercial brand showcase highlighting craftsmanship, ergonomic design, dynamic camera movement, and rich filmic color grading.', 
     tools: 'DaVinci Resolve Studio', 
     videoUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/v1795076310/Salon_furniture_001_n48j6b.mp4', 
-    thumbUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/w_600,h_1066,c_fill,so_2,q_auto/v1795076310/Salon_furniture_001_n48j6b.jpg', 
+    thumbUrl: 'https://res.cloudinary.com/dlupqyzif/video/upload/w_600,h_1066,c_fill,so_60p,q_auto/v1795076310/Salon_furniture_001_n48j6b.jpg', 
     duration: 'Short Form' 
   },
   { 
@@ -160,27 +160,27 @@ function initLoader() {
   }, 1800);
 }
 
-/* ── 2. THEME CONTROLLER ── */
+/* ── 2. THEME CONTROLLER (Default: Premium White / Light) ── */
 function initTheme() {
   const themeToggle = qs('#theme-toggle');
   const htmlEl = document.documentElement;
-  let isLight = localStorage.getItem('theme') === 'light';
+  let isDark = localStorage.getItem('jm_theme') === 'dark';
 
-  function applyTheme(light) {
-    isLight = light;
-    if (light) {
-      htmlEl.setAttribute('data-theme', 'light');
-      localStorage.setItem('theme', 'light');
+  function applyTheme(dark) {
+    isDark = dark;
+    if (dark) {
+      htmlEl.setAttribute('data-theme', 'dark');
     } else {
-      htmlEl.removeAttribute('data-theme');
-      localStorage.setItem('theme', 'dark');
+      htmlEl.setAttribute('data-theme', 'light');
     }
   }
 
-  applyTheme(isLight);
+  applyTheme(isDark);
 
   themeToggle?.addEventListener('click', () => {
-    applyTheme(!isLight);
+    const nextDark = !isDark;
+    applyTheme(nextDark);
+    localStorage.setItem('jm_theme', nextDark ? 'dark' : 'light');
   });
 }
 
@@ -258,80 +258,7 @@ function initHeroVideo() {
   }
 }
 
-/* ── 4. INTERACTIVE BEFORE / AFTER SLIDER ── */
-function initBeforeAfterSlider() {
-  const slider = qs('#comparison-slider');
-  const afterLayer = qs('#comp-after-layer');
-  const handle = qs('#comp-handle');
-
-  if (!slider || !afterLayer || !handle) return;
-
-  let isDragging = false;
-
-  function updatePosition(clientX) {
-    const rect = slider.getBoundingClientRect();
-    let x = clientX - rect.left;
-    let percent = (x / rect.width) * 100;
-
-    // Clamp between 5% and 95%
-    if (percent < 5) percent = 5;
-    if (percent > 95) percent = 95;
-
-    afterLayer.style.width = `${percent}%`;
-    handle.style.left = `${percent}%`;
-    handle.setAttribute('aria-valuenow', Math.round(percent));
-  }
-
-  // Mouse Events
-  slider.addEventListener('mousedown', e => {
-    isDragging = true;
-    updatePosition(e.clientX);
-  });
-
-  window.addEventListener('mousemove', e => {
-    if (!isDragging) return;
-    updatePosition(e.clientX);
-  });
-
-  window.addEventListener('mouseup', () => {
-    isDragging = false;
-  });
-
-  // Touch Events for Mobile
-  slider.addEventListener('touchstart', e => {
-    isDragging = true;
-    if (e.touches[0]) updatePosition(e.touches[0].clientX);
-  }, { passive: true });
-
-  window.addEventListener('touchmove', e => {
-    if (!isDragging) return;
-    if (e.touches[0]) updatePosition(e.touches[0].clientX);
-  }, { passive: true });
-
-  window.addEventListener('touchend', () => {
-    isDragging = false;
-  });
-
-  window.addEventListener('touchcancel', () => {
-    isDragging = false;
-  });
-
-  // Keyboard accessibility
-  handle.addEventListener('keydown', e => {
-    const current = parseFloat(handle.style.left) || 50;
-    if (e.key === 'ArrowLeft') {
-      const next = Math.max(5, current - 5);
-      afterLayer.style.width = `${next}%`;
-      handle.style.left = `${next}%`;
-    } else if (e.key === 'ArrowRight') {
-      const next = Math.min(95, current + 5);
-      afterLayer.style.width = `${next}%`;
-      handle.style.left = `${next}%`;
-    }
-  });
-}
-
-/* ── 5. PORTFOLIO CARDS & RENDERING ── */
+/* ── 4. PORTFOLIO CARDS & RENDERING ── */
 function buildCard(proj, index) {
   const card = document.createElement('div');
   card.className = 'work-card skeleton reveal delay-' + (index % 3);
@@ -621,6 +548,11 @@ function initScrollSpy() {
       const href = link.getAttribute('href') || '';
       link.classList.toggle('active', href === `#${currentId}`);
     });
+
+    qsa('.mob-link[href^="#"]').forEach(link => {
+      const href = link.getAttribute('href') || '';
+      link.classList.toggle('active', href === `#${currentId}`);
+    });
   }, { passive: true });
 }
 
@@ -810,7 +742,7 @@ function initSmoothScroll() {
         });
 
         // Update active nav link highlighting
-        qsa('.nav-link').forEach(nl => {
+        qsa('.nav-link, .mob-link[href^="#"]').forEach(nl => {
           nl.classList.toggle('active', nl.getAttribute('href') === hash);
         });
 
@@ -827,7 +759,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initLoader();
   initTheme();
   initHeroVideo();
-  initBeforeAfterSlider();
   renderPortfolioGrid('All');
   initFilters();
   initScrollSpy();
